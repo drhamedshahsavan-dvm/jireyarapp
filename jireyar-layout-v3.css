@@ -1,0 +1,107 @@
+/* Bright, compact layout. The application brand artwork is not theme-tinted. */
+:root {
+  --jy-blue:#2147cb;
+  --jy-ink:#17274d;
+  --jy-paper:#faf9f5;
+  --jy-border:#dfe4f2;
+  --jy-amber:#ffd692;
+}
+body.jy-home,body.jy-inner,body.jy-shop {background:var(--jy-paper)}
+.jy-home .top,.jy-inner .top,.jy-shop .nav {background:#fff;border-color:#e2e6f0}
+.jy-home .nav,.jy-inner .nav {min-height:4.2rem}
+.jy-home .nav .brand,.jy-inner .nav .brand,.jy-shop .nav .brand {color:var(--jy-ink)}
+.jy-home .brand img,.jy-inner .brand img,.jy-shop .brand img {object-fit:contain;filter:none}
+.jy-home .nav>.btn,.jy-inner .nav>.btn,.jy-shop .nav .btn-gold {background:var(--jy-blue);border-color:var(--jy-blue)}
+.jy-home .hero {
+  isolation:auto;min-height:0;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:center;gap:clamp(1.3rem,3.8vw,3.5rem);
+  margin-top:1.55rem;padding:clamp(1.2rem,4.2vw,3.2rem);
+  border:1px solid var(--jy-border);border-inline-start:.37rem solid var(--jy-blue);border-radius:1.55rem;
+  background:linear-gradient(130deg,#fff 48%,#edf1ff 100%);
+  color:var(--jy-ink);box-shadow:0 12px 30px #21366b0f;
+}
+.jy-home .hero-copy {padding:0;min-width:0}
+.jy-home .hero-kicker {
+  align-self:flex-start;border-radius:99rem;background:#e8edff;color:#2140a3;
+  font-size:.8rem;margin:0 0 .85rem;padding:.27rem .66rem;
+}
+.jy-home .hero-copy h1 {max-width:22ch;color:var(--jy-ink);font-size:clamp(2.4rem,4.8vw,4.6rem);line-height:1.07;margin-bottom:.75rem}
+.jy-home .hero-copy h1 span {color:var(--jy-blue);font-size:.64em;line-height:1.15;margin-top:.3em}
+.jy-home .hero-copy p {color:#465475;font-size:clamp(.94rem,1.28vw,1.09rem);max-width:55ch;margin-bottom:.7rem}
+.jy-home .hero-actions {gap:.55rem;margin-top:.45rem}
+.jy-home .hero-actions .jy-primary {background:var(--jy-blue);border-color:var(--jy-blue);color:#fff}
+.jy-home .hero-actions .jy-primary:hover {background:#153294;border-color:#153294}
+.jy-home .hero-actions .outline {background:#fff;border-color:#b9c9f6;color:#233e9b}
+.jy-home .hero-actions .outline:hover {background:#e8edff}
+.jy-home .hero-actions :focus-visible,.jy-home .hero-media :focus-visible {outline-color:#315cec}
+.jy-home .hero-media {
+  display:flex;flex-direction:column;justify-content:center;min-height:0;margin:0;
+  background:#fff;border:1px solid #dfe5fb;border-radius:1.05rem;overflow:hidden;
+}
+.jy-home .hero-media::after {display:none}
+.jy-home .hero-media>img {
+  position:static;inset:auto;width:100%;height:auto;max-height:21rem;aspect-ratio:4/3;
+  object-fit:cover;object-position:center 45%;
+}
+.jy-home .hero-media .panel {
+  position:static;inset:auto;padding:.66rem .8rem;min-height:2.9rem;
+  background:#fff;color:var(--jy-ink);border:0;border-radius:0;font-size:.86rem;
+  gap:.25rem .7rem;
+}
+.jy-home .hero-media .panel:hover {background:#edf1ff}
+.jy-home .hero-media .panel span:last-child {color:#2549bc;white-space:nowrap}
+.jy-home .jy-pathways {padding-top:clamp(1.65rem,4vw,3.2rem)}
+.jy-home .heading h2 {font-size:clamp(2.2rem,3.55vw,3.7rem);line-height:1.13}
+.jy-home .jy-path-copy h3 {font-size:clamp(1.8rem,2.7vw,2.45rem)}
+.jy-home .jy-path-copy a {display:inline;text-decoration-thickness:1px}
+.jy-home .report-block {background:#182f82;color:#fff}
+.jy-home .report-block p:not(.jy-report-kicker) {color:#edf0ff}
+
+/* Compact prelaunch shop. This doesn't touch its catalogue, tabs, or scripts. */
+.jy-shop .intro {
+  color:var(--jy-ink);background:linear-gradient(115deg,#edf1ff 0%,#fff 70%);
+  padding:clamp(2.2rem,4.7vw,4.15rem) 0;border-bottom:1px solid var(--jy-border)
+}
+.jy-shop .intro::after {
+  inset:-50% auto -80% -12%;width:min(58vw,46rem);
+  border-color:#a6b8fb50;box-shadow:0 0 0 2.2rem #a9bdff20,0 0 0 5rem #a9bdff12;
+  background:radial-gradient(circle,#9eb4ff42,transparent 71%)
+}
+.jy-shop .intro .eyebrow {color:#2c49b4}
+.jy-shop .intro h1 {color:var(--jy-ink);font-size:clamp(2.65rem,5.6vw,5.05rem);max-width:20ch}
+.jy-shop .intro p:not(.eyebrow) {color:#455575;margin-top:1rem}
+.jy-shop .soon {color:#58340c;background:#fff0d3;border-color:#f0d7a1}
+.jy-shop .tabs {background:#fff}
+.jy-shop .contact {background:#192e7d}
+@media (max-width:800px) {
+  .jy-home .hero{grid-template-columns:1fr;gap:1.05rem;margin-top:.85rem}
+  .jy-home .hero-copy h1 {font-size:clamp(2.35rem,6.8vw,3.55rem);max-width:23ch}
+  .jy-home .hero-media>img {aspect-ratio:2/1;max-height:17rem;object-position:center 49%}
+}
+@media (max-width:530px) {
+  .jy-home .nav,.jy-inner .nav {gap:.52rem .7rem;min-height:0;padding-block:.62rem}
+  .jy-home .nav .brand,.jy-inner .nav .brand {font-size:1.24rem;gap:.45rem}
+  .jy-home .brand img,.jy-inner .brand img {width:1.95rem;height:1.95rem}
+  .jy-home .nav nav,.jy-inner .nav nav {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .5rem;
+    padding-top:.35rem;border-top:1px solid #eef0f7;
+  }
+  .jy-home .nav nav a,.jy-inner .nav nav a {padding:.37rem .42rem;font-size:.82rem;line-height:1.5}
+  .jy-home .nav>.btn,.jy-inner .nav>.btn {font-size:.81rem;padding:.4rem .58rem;min-height:2.35rem}
+  .jy-home .hero {border-radius:1.05rem;border-inline-start-width:.23rem;padding:1rem;gap:.9rem}
+  .jy-home .hero-copy h1 {font-size:clamp(2.25rem,8vw,3rem);line-height:1.08;margin-bottom:.6rem}
+  .jy-home .hero-copy p {font-size:.9rem;line-height:1.75;margin-bottom:.35rem}
+  .jy-home .hero-kicker {margin-bottom:.55rem;font-size:.75rem}
+  .jy-home .hero-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+  .jy-home .hero-actions .btn {padding-inline:.38rem;font-size:.78rem;line-height:1.45;min-width:0;min-height:2.7rem}
+  .jy-home .hero-actions .jy-primary {gap:.25rem}
+  .jy-home .hero-media .panel {font-size:.77rem;padding:.56rem .60rem}
+  .jy-home .jy-path {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5.1rem);align-items:stretch}
+  .jy-home .jy-path img {grid-column:2;grid-row:1;width:100%;height:100%;min-height:8.25rem;aspect-ratio:auto}
+  .jy-home .jy-path-copy {grid-column:1;grid-row:1;padding:.7rem .75rem .84rem;min-width:0}
+  .jy-home .jy-path-copy p {font-size:.81rem;line-height:1.55}
+  .jy-home .jy-path-copy a {font-size:.81rem}
+  .jy-shop .intro h1 {font-size:clamp(2.5rem,9vw,3.4rem)}
+  .jy-shop .intro::after {width:70vw}
+}
