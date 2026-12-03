@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="جیره‌یار">
+  <defs><linearGradient id="blue" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#4167f0"/><stop offset="1" stop-color="#213aa8"/></linearGradient></defs>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#blue)"/>
+  <path d="M32 50V21" fill="none" stroke="#ffd28a" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 25c-8 0-13-5-14-12 8 0 13 4 14 12Zm0 10c-9 0-15-5-17-12 9 0 15 4 17 12Zm0 10c-9 0-13-4-16-10 8 0 14 3 16 10Zm0-20c8 0 13-5 14-12-8 0-13 4-14 12Zm0 10c9 0 15-5 17-12-9 0-15 4-17 12Zm0 10c9 0 13-4 16-10-8 0-14 3-16 10Z" fill="#ffd28a"/>
+</svg>
