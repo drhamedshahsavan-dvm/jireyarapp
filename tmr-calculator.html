@@ -35,12 +35,27 @@
  <fieldset class="tmr-step">
   <legend><span class="tmr-n">۱</span> تعداد گاوها</legend>
   <label for="tmr-animals">چند گاو دارید؟</label><input id="tmr-animals" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۲۵" maxlength="8" dir="ltr">
-  <label for="tmr-mode">وزن‌هایی که وارد می‌کنید برای کیست؟</label>
-  <select id="tmr-mode"><option value="group">برای همه گاوها در یک روز</option><option value="each">برای یک گاو در یک روز</option></select>
+  <p class="tmr-mode-title" id="tmr-mode-title">وزن‌هایی که وارد می‌کنید برای کیست؟</p>
+  <input type="hidden" id="tmr-mode" value="group">
+  <div class="tmr-mode-choices" role="group" aria-labelledby="tmr-mode-title">
+   <button type="button" id="tmr-mode-group" class="tmr-mode-choice" aria-pressed="true">کل گله <small>کیلو برای همه گاوها</small></button>
+   <button type="button" id="tmr-mode-each" class="tmr-mode-choice" aria-pressed="false">هر گاو <small>کیلو برای یک گاو</small></button>
+  </div>
+  <div id="tmr-mode-confirm" class="tmr-mode-confirm" hidden>
+   <strong id="tmr-mode-question"></strong>
+   <p>وزن‌های قبلی را تبدیل کنیم تا مقدار خوراک همان بماند، یا وزن جدید وارد می‌کنید؟</p>
+   <p id="tmr-mode-warning" role="alert" hidden></p>
+   <div class="tmr-confirm-actions">
+    <button type="button" class="tmr-secondary" id="tmr-mode-convert">تبدیل وزن‌ها</button>
+    <button type="button" class="tmr-secondary" id="tmr-mode-clear">پاک کردن فقط وزن‌ها</button>
+    <button type="button" class="tmr-secondary" id="tmr-mode-cancel">انصراف</button>
+   </div>
+  </div>
   <p class="tmr-help" id="tmr-mode-help">مثلاً اگر امروز ۵۰۰ کیلو سیلاژ در میکسر می‌ریزید، همان ۵۰۰ را وارد کنید.</p>
  </fieldset>
  <fieldset class="tmr-step">
   <legend><span class="tmr-n">۲</span> خوراک‌هایی که می‌ریزید</legend>
+  <p id="tmr-basis" class="tmr-basis">وزن خوراک‌ها: کیلو برای کل گله در یک روز</p>
   <p class="tmr-help">نام و مقدار هر خوراک را بنویسید. اگر درصد ماده خشک یا رطوبت را نمی‌دانید، اشکالی ندارد؛ آن را خالی بگذارید. فقط جمع وزن خوراک محاسبه می‌شود.</p>
   <div id="tmr-rows"></div>
   <button type="button" id="tmr-add" class="tmr-secondary">＋ افزودن خوراک دیگر</button>
@@ -50,6 +65,7 @@
  <p id="tmr-error" class="tmr-error" role="alert" hidden></p>
  <section id="tmr-results" class="tmr-result" aria-live="polite" tabindex="-1" hidden>
   <h2>نتیجه خوراک یک روز</h2>
+  <p id="tmr-result-basis" class="tmr-help"></p>
   <div class="tmr-result-grid">
     <div><span>خوراک کل گله</span><strong id="tmr-total"></strong><small>کیلوگرم</small></div>
     <div><span>سهم هر گاو</span><strong id="tmr-each"></strong><small>کیلوگرم</small></div>
@@ -87,11 +103,23 @@
 .tmr-step legend{padding:0 8px;font-size:1.12rem;font-weight:800;color:#183a92;line-height:1.6}
 .tmr-n{display:inline-grid;place-items:center;background:#1f4cb4;color:#fff;border-radius:50%;width:30px;height:30px;margin-left:5px}
 .tmr-simple label{display:block;font-weight:700;color:#17243b;margin:10px 0 6px!important;line-height:1.7}
-.tmr-simple input,.tmr-simple select{display:block;width:100%;border:1px solid #a8b9dc!important;border-radius:10px!important;height:52px;min-height:52px;padding:10px 12px!important;background:white!important;color:#18243a!important;font-family:inherit;font-size:17px!important;margin:0!important;appearance:auto}
+.tmr-simple input:not([type=hidden]),.tmr-simple select{display:block;width:100%;border:1px solid #a8b9dc!important;border-radius:10px!important;height:52px;min-height:52px;padding:10px 12px!important;background:white!important;color:#18243a!important;font-family:inherit;font-size:17px!important;margin:0!important;appearance:auto}
 .tmr-simple input:focus,.tmr-simple select:focus{outline:3px solid #a6c1ff;outline-offset:1px}
 .tmr-simple input[aria-invalid=true]{border:2px solid #b42318!important}
 .tmr-help{font-size:.91rem!important;color:#3d4b62!important;line-height:1.85!important;margin:8px 0!important}
 .tmr-feed{border:1px solid #d4dff4;background:white;border-radius:14px;padding:14px;margin:12px 0;min-width:0}
+.tmr-mode-title{font-weight:700;margin:14px 0 8px!important;color:#17243b}
+.tmr-mode-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tmr-mode-choice{font:inherit;font-weight:800;color:#183a92;border:2px solid #b6c6eb;background:#fff;border-radius:12px;min-height:75px;padding:10px 6px;cursor:pointer;line-height:1.7}
+.tmr-mode-choice small{display:block;font-size:.79rem;font-weight:600;color:#435372}
+.tmr-mode-choice[aria-pressed=true]{border-color:#234db5;background:#eaf0ff;box-shadow:inset 0 0 0 1px #234db5}
+.tmr-mode-choice[aria-pressed=true]::before{content:"✓ ";color:#234db5}
+.tmr-mode-confirm{margin:12px 0;background:#fff5e2;border:1px solid #ddae58;padding:12px;border-radius:12px;color:#644413;line-height:1.8}
+.tmr-mode-confirm p{margin:7px 0!important;font-size:.9rem!important}
+.tmr-confirm-actions{display:flex;gap:8px;flex-wrap:wrap}
+#tmr-mode-convert{background:#254fb5;color:white}
+#tmr-mode-warning{color:#9b2019;font-weight:700}
+.tmr-basis{font-weight:800;color:#173c9a;background:#eaf0ff;border-radius:9px;padding:10px;margin:6px 0 10px!important}
 .tmr-feed-top{display:flex;align-items:center;justify-content:space-between;color:#193e99}
 .tmr-remove,.tmr-secondary{border:1px solid #8ea7e4;background:white;color:#173c9a;font:inherit;font-weight:700;min-height:46px;padding:10px 15px;border-radius:10px;cursor:pointer}
 .tmr-remove{color:#9d2923;border-color:#ecc6c0;font-size:.9rem}
@@ -121,9 +149,13 @@
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var format=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2});
-var n=0,rows=$("tmr-rows"),form=$("tmr-simple"),error=$("tmr-error"),out=$("tmr-results");
+var n=0,rows=$("tmr-rows"),form=$("tmr-simple"),error=$("tmr-error"),out=$("tmr-results"),pendingMode=null;
 function read(input){
- var s=String(input).trim().replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)}).replace(/٫/g,".").replace(/٬/g,",").replace(/[\u200e\u200f\u061c]/g,"");
+ var s=String(input).trim().replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)}).replace(/٫/g,".").replace(/[\u200e\u200f\u061c]/g,"");
+ if(s.includes("٬")){
+  if(!/^\d{1,3}(?:٬\d{3})+(?:\.\d+)?$/.test(s))return NaN;
+  s=s.replace(/٬/g,"");
+ }
  if (/^\d+\/\d+$/.test(s)) s=s.replace("/",".");
  if (/^\d+,\d{1,2}$/.test(s)) s=s.replace(",",".");
  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(s)) return NaN;
@@ -135,15 +167,55 @@ function clear(){out.hidden=true;error.hidden=true;error.textContent="";form.que
 function rowTitle(){Array.from(rows.children).forEach(function(row,i){row.querySelector(".tmr-row-title").textContent="خوراک "+format.format(i+1);row.querySelector(".tmr-remove").setAttribute("aria-label","حذف خوراک "+format.format(i+1))});$("tmr-add").disabled=rows.children.length>=20}
 function add(name,weight,kind,pct){if(rows.children.length>=20)return;var row=$("tmr-template").content.firstElementChild.cloneNode(true);n++;["name","weight","type","percent"].forEach(function(k){var input=row.querySelector(".tmr-"+k);input.id="tmr-"+k+"-"+n;row.querySelector(".tmr-"+k+"-label").htmlFor=input.id});row.querySelector(".tmr-name").value=name||"";row.querySelector(".tmr-weight").value=weight||"";row.querySelector(".tmr-type").value=kind||"dm";row.querySelector(".tmr-percent").value=pct||"";
  if(pct!==undefined&&pct!=="")row.querySelector("details").open=true;
- row.querySelector(".tmr-remove").addEventListener("click",function(){row.remove();if(!rows.children.length)add();rowTitle();clear()});rows.appendChild(row);rowTitle();return row}
-function modeHelp(){var isGroup=$("tmr-mode").value==="group";$("tmr-mode-help").textContent=isGroup?"مثلاً اگر امروز ۵۰۰ کیلو سیلاژ در میکسر می‌ریزید، همان ۵۰۰ را وارد کنید.":"مثلاً اگر سهم روزانه هر گاو ۲۰ کیلو سیلاژ است، همان ۲۰ را وارد کنید."}
-function reset(example){rows.replaceChildren();$("tmr-animals").value=example?"۲۵":"";$("tmr-mode").value="group";if(example){add("سیلاژ","۵۰۰","dm","۳۵");add("علوفه","۱۰۰","dm","۸۵");add("کنسانتره","۱۵۰","dm","۸۸")}else{add();add()}$("tmr-example-note").hidden=!example;modeHelp();clear()}
+ row.querySelector(".tmr-remove").addEventListener("click",function(){row.remove();if(!rows.children.length)add();rowTitle();clear()});rows.appendChild(row);rowTitle();modeHelp();return row}
+function modeHelp(){
+ var isGroup=$("tmr-mode").value==="group";
+ $("tmr-mode-group").setAttribute("aria-pressed",String(isGroup));$("tmr-mode-each").setAttribute("aria-pressed",String(!isGroup));
+ $("tmr-mode-help").textContent=isGroup?"مثلاً اگر امروز ۵۰۰ کیلو سیلاژ در میکسر می‌ریزید، همان ۵۰۰ را وارد کنید.":"مثلاً اگر سهم روزانه هر گاو ۲۰ کیلو سیلاژ است، همان ۲۰ را وارد کنید.";
+ var basis=isGroup?"کیلو برای کل گله":"کیلو برای هر گاو";
+ $("tmr-basis").textContent="وزن خوراک‌ها: "+basis+" در یک روز";
+ rows.querySelectorAll(".tmr-weight-label").forEach(function(e){e.textContent="وزن خوراک ("+basis+")"});
+ rows.querySelectorAll(".tmr-weight").forEach(function(e){e.placeholder=isGroup?"مثلاً ۵۰۰":"مثلاً ۲۰"});
+}
+function closeMode(){pendingMode=null;$("tmr-mode-confirm").hidden=true;$("tmr-mode-warning").hidden=true;$("tmr-mode-warning").textContent="";$("tmr-calc").disabled=false}
+function applyMode(mode){$("tmr-mode").value=mode;closeMode();modeHelp();clear()}
+function requestMode(mode){
+ if(mode===$("tmr-mode").value){closeMode();return}
+ if(!Array.from(rows.querySelectorAll(".tmr-weight")).some(function(e){return !isBlank(e.value)})){applyMode(mode);return}
+ pendingMode=mode;clear();
+ $("tmr-mode-question").textContent=mode==="each"?"تغییر وزن‌ها به کیلو برای هر گاو":"تغییر وزن‌ها به کیلو برای کل گله";
+ $("tmr-mode-warning").hidden=true;$("tmr-mode-confirm").hidden=false;$("tmr-calc").disabled=true;
+ $("tmr-mode-convert").focus();
+}
+function convertMode(){
+ if(!pendingMode)return;
+ try{
+  var count=number($("tmr-animals"),1,100000,true,"برای تبدیل وزن‌ها اول تعداد گاوها را درست وارد کنید.");
+  var newMode=pendingMode, converted=[];
+  rows.querySelectorAll(".tmr-weight").forEach(function(e){
+   if(isBlank(e.value))return;
+   var w=number(e,0,10000000,false,"وزن‌های قبلی را درست وارد کنید یا گزینه پاک کردن وزن‌ها را بزنید.");
+   var v=newMode==="each"?w/count:w*count;
+   if(!Number.isFinite(v)||v>10000000||(w>0&&v<0.0000000001))throw {message:"این مقدار را نمی‌توان با دقت کافی تبدیل کرد؛ وزن‌ها را دوباره وارد کنید."};
+   var str=v.toFixed(10).replace(/0+$/,"");
+   if(str.endsWith("."))str=str.slice(0,-1);
+   converted.push([e,str]);
+  });
+  converted.forEach(function(e){e[0].value=e[1]});applyMode(newMode);
+ }catch(e){$("tmr-mode-warning").textContent=e.message||"تبدیل انجام نشد."; $("tmr-mode-warning").hidden=false}
+}
+function reset(example){closeMode();rows.replaceChildren();$("tmr-animals").value=example?"۲۵":"";$("tmr-mode").value="group";if(example){add("سیلاژ","۵۰۰","dm","۳۵");add("علوفه","۱۰۰","dm","۸۵");add("کنسانتره","۱۵۰","dm","۸۸")}else{add();add()}$("tmr-example-note").hidden=!example;modeHelp();clear()}
 $("tmr-add").addEventListener("click",function(){var row=add();if(row){clear();row.querySelector(".tmr-name").focus()}});
 $("tmr-example").addEventListener("click",function(){reset(true);$("tmr-animals").focus()});
 $("tmr-reset").addEventListener("click",function(){reset(false);$("tmr-animals").focus()});
-$("tmr-mode").addEventListener("change",function(){modeHelp();clear()});form.addEventListener("input",clear);form.addEventListener("change",clear);
+$("tmr-mode-group").addEventListener("click",function(){requestMode("group")});
+$("tmr-mode-each").addEventListener("click",function(){requestMode("each")});
+$("tmr-mode-convert").addEventListener("click",convertMode);
+$("tmr-mode-clear").addEventListener("click",function(){if(!pendingMode)return;rows.querySelectorAll(".tmr-weight").forEach(function(e){e.value=""});applyMode(pendingMode);rows.querySelector(".tmr-weight").focus()});
+$("tmr-mode-cancel").addEventListener("click",function(){closeMode();$("tmr-mode-"+$("tmr-mode").value).focus()});
+form.addEventListener("input",clear);form.addEventListener("change",clear);
 form.addEventListener("submit",function(event){
- event.preventDefault();clear();
+ event.preventDefault();if(pendingMode)return;clear();
  try{
   var count=number($("tmr-animals"),1,100000,true,"تعداد گاوها را با عدد صحیح بیشتر از صفر وارد کنید.");
   var group=$("tmr-mode").value==="group",list=[],missing=[],total=0,dry=0;
@@ -158,6 +230,7 @@ form.addEventListener("submit",function(event){
    dry+=mass*(k.value==="moisture"?100-percent:percent)/100;
   });
   if(!(total>0))throw {field:rows.querySelector(".tmr-weight"),message:"حداقل وزن یک خوراک را بیشتر از صفر وارد کنید."};
+  $("tmr-result-basis").textContent="مبنای وزن‌های واردشده: "+(group?"کیلو برای کل گله":"کیلو برای هر گاو")+" در یک روز";
   $("tmr-total").textContent=format.format(total);$("tmr-each").textContent=format.format(total/count);
   $("tmr-ingredients").replaceChildren();
   list.forEach(function(item){var li=document.createElement("li");li.textContent=item.name+": "+format.format(item.mass)+" کیلوگرم";$("tmr-ingredients").appendChild(li)});
