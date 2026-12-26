@@ -28,20 +28,156 @@
       </div>
     </header>
     <main id="main">
-      <header class="page-top wrap"><nav class="crumb" aria-label="مسیر صفحه"><a href="./">جیره‌یار</a> / <a href="guides.html">آموزش‌ها</a></nav><h1>ماشین‌حساب ماده خشک جیره مخلوط گاو شیری (TMR)</h1><p>ماده خشک کل جیره، درصد ماده خشک مخلوط و وزن خوراک روزانه هر رأس و کل گروه را از وزن و رطوبت مواد اولیه محاسبه کنید.</p></header>
-      <section class="wrap"><article class="prose"><h2 id="calculator">ماشین‌حساب جیرهٔ مخلوط</h2><p>وزن روزانه هر قلم برای یک رأس، در حالت مصرف، و درصد ماده خشک همان محموله را وارد کنید. ردیف‌های اضافی را خالی بگذارید. ورودی‌های نمونه صرفاً برای نمایش روش محاسبه‌اند و فرمول پیشنهادی تغذیه نیستند.</p>
-<form class="tool" data-nutrition-tool="tmr" novalidate>
-<fieldset style="border:0;padding:0;margin:0 0 .8rem"><legend>سیلاژ (مثال)</legend><div class="field-row"><div><label for="w0">وزن مصرفی (کیلوگرم)</label><input id="w0" name="w0" inputmode="decimal" autocomplete="off" maxlength="32" value="۲۰" ></div><div><label for="dm0">ماده خشک (درصد)</label><input id="dm0" name="dm0" inputmode="decimal" autocomplete="off" maxlength="32" value="۳۵" ></div></div></fieldset><fieldset style="border:0;padding:0;margin:0 0 .8rem"><legend>علوفه (مثال)</legend><div class="field-row"><div><label for="w1">وزن مصرفی (کیلوگرم)</label><input id="w1" name="w1" inputmode="decimal" autocomplete="off" maxlength="32" value="۴" ></div><div><label for="dm1">ماده خشک (درصد)</label><input id="dm1" name="dm1" inputmode="decimal" autocomplete="off" maxlength="32" value="۸۵" ></div></div></fieldset><fieldset style="border:0;padding:0;margin:0 0 .8rem"><legend>خوراک ۳ (مثال)</legend><div class="field-row"><div><label for="w2">وزن مصرفی (کیلوگرم)</label><input id="w2" name="w2" inputmode="decimal" autocomplete="off" maxlength="32" value="۶" ></div><div><label for="dm2">ماده خشک (درصد)</label><input id="dm2" name="dm2" inputmode="decimal" autocomplete="off" maxlength="32" value="۸۸" ></div></div></fieldset><fieldset style="border:0;padding:0;margin:0 0 .8rem"><legend>خوراک ۴</legend><div class="field-row"><div><label for="w3">وزن مصرفی (کیلوگرم)</label><input id="w3" name="w3" inputmode="decimal" autocomplete="off" maxlength="32" value="" ></div><div><label for="dm3">ماده خشک (درصد)</label><input id="dm3" name="dm3" inputmode="decimal" autocomplete="off" maxlength="32" value="" ></div></div></fieldset><fieldset style="border:0;padding:0;margin:0 0 .8rem"><legend>خوراک ۵</legend><div class="field-row"><div><label for="w4">وزن مصرفی (کیلوگرم)</label><input id="w4" name="w4" inputmode="decimal" autocomplete="off" maxlength="32" value="" ></div><div><label for="dm4">ماده خشک (درصد)</label><input id="dm4" name="dm4" inputmode="decimal" autocomplete="off" maxlength="32" value="" ></div></div></fieldset><fieldset style="border:0;padding:0;margin:0 0 .8rem"><legend>خوراک ۶</legend><div class="field-row"><div><label for="w5">وزن مصرفی (کیلوگرم)</label><input id="w5" name="w5" inputmode="decimal" autocomplete="off" maxlength="32" value="" ></div><div><label for="dm5">ماده خشک (درصد)</label><input id="dm5" name="dm5" inputmode="decimal" autocomplete="off" maxlength="32" value="" ></div></div></fieldset>
-<div class="field-row"><div><label for="animals">تعداد دام در گروه</label><input id="animals" name="animals" inputmode="decimal" autocomplete="off" maxlength="32" value="۲۵" required></div></div>
-<button type="submit" class="btn" disabled>محاسبه جیرهٔ مخلوط</button><p class="error" role="alert"></p><div class="results" aria-live="polite" hidden>وزن خوراک هر رأس: <output data-result="fresh"></output> کیلوگرم<br>ماده خشک هر رأس: <output data-result="dry"></output> کیلوگرم<br>آب خوراک هر رأس: <output data-result="water"></output> کیلوگرم<br>درصد ماده خشک مخلوط: <output data-result="pct"></output> ٪<br>وزن خوراک کل گروه در روز: <output data-result="groupFresh"></output> کیلوگرم<br>ماده خشک کل گروه در روز: <output data-result="groupDry"></output> کیلوگرم</div>
-<noscript><p>برای محاسبه تعاملی جاوااسکریپت را روشن کنید؛ فرمول‌ها در ادامه آمده‌اند.</p></noscript></form>
+      <header class="page-top wrap"><nav class="crumb" aria-label="مسیر صفحه"><a href="./">جیره‌یار</a> / <a href="guides.html">آموزش‌ها</a></nav><h1>ماشین‌حساب ماده خشک جیره مخلوط گاو شیری (TMR)</h1><p>وزن خوراک هر گاو و کل گله، و در صورت داشتن درصد رطوبت یا ماده خشک، مقدار ماده خشک جیره را به‌سادگی محاسبه کنید.</p></header>
+      <section class="wrap"><article class="prose"><h2 id="calculator">مقدار خوراک امروز را حساب کنید</h2>
+<p class="tmr-lead">می‌خواهید بدانید برای همه گاوها چند کیلو خوراک لازم است یا به هر گاو چقدر خوراک می‌رسد؟ این ماشین‌حساب وزن خوراکی را که خودتان وارد می‌کنید جمع می‌کند؛ جیره جدید تجویز نمی‌کند.</p>
+<form id="tmr-simple" class="tool tmr-simple" novalidate>
+ <fieldset class="tmr-step">
+  <legend><span class="tmr-n">۱</span> تعداد گاوها</legend>
+  <label for="tmr-animals">چند گاو دارید؟</label><input id="tmr-animals" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۲۵" maxlength="8" dir="ltr">
+  <label for="tmr-mode">وزن‌هایی که وارد می‌کنید برای کیست؟</label>
+  <select id="tmr-mode"><option value="group">برای همه گاوها در یک روز</option><option value="each">برای یک گاو در یک روز</option></select>
+  <p class="tmr-help" id="tmr-mode-help">مثلاً اگر امروز ۵۰۰ کیلو سیلاژ در میکسر می‌ریزید، همان ۵۰۰ را وارد کنید.</p>
+ </fieldset>
+ <fieldset class="tmr-step">
+  <legend><span class="tmr-n">۲</span> خوراک‌هایی که می‌ریزید</legend>
+  <p class="tmr-help">نام و مقدار هر خوراک را بنویسید. اگر درصد ماده خشک یا رطوبت را نمی‌دانید، اشکالی ندارد؛ آن را خالی بگذارید. فقط جمع وزن خوراک محاسبه می‌شود.</p>
+  <div id="tmr-rows"></div>
+  <button type="button" id="tmr-add" class="tmr-secondary">＋ افزودن خوراک دیگر</button>
+ </fieldset>
+ <div class="tmr-actions"><button id="tmr-calc" type="submit" class="btn">۳. حساب کن</button><button id="tmr-example" type="button" class="tmr-secondary">دیدن یک نمونه</button><button id="tmr-reset" type="button" class="tmr-secondary">پاک کردن همه</button></div>
+ <p id="tmr-example-note" class="tmr-help" hidden>این اعداد برای تمرین محاسبه هستند، نه یک جیره پیشنهادی.</p>
+ <p id="tmr-error" class="tmr-error" role="alert" hidden></p>
+ <section id="tmr-results" class="tmr-result" aria-live="polite" tabindex="-1" hidden>
+  <h2>نتیجه خوراک یک روز</h2>
+  <div class="tmr-result-grid">
+    <div><span>خوراک کل گله</span><strong id="tmr-total"></strong><small>کیلوگرم</small></div>
+    <div><span>سهم هر گاو</span><strong id="tmr-each"></strong><small>کیلوگرم</small></div>
+  </div>
+  <h3>برای میکسر چقدر از هر خوراک بریزید؟</h3>
+  <ul id="tmr-ingredients"></ul>
+  <div id="tmr-dry" hidden>
+   <h3>از این خوراک چقدر ماده خشک است؟</h3>
+   <div class="tmr-meter"><div id="tmr-meter-fill"></div></div>
+   <p><strong id="tmr-pct"></strong> ماده خشک و <strong id="tmr-water-pct"></strong> آب</p>
+   <dl class="tmr-details"><dt>ماده خشک کل گله</dt><dd id="tmr-dm-total"></dd><dt>ماده خشک هر گاو</dt><dd id="tmr-dm-each"></dd><dt>آب موجود در خوراک کل گله</dt><dd id="tmr-water"></dd></dl>
+  </div>
+  <p id="tmr-dm-missing" class="tmr-help" hidden></p>
+  <p class="tmr-help">این نتیجه فقط وزن خوراکی است که ارائه می‌کنید، نه مقدار واقعی خورده‌شده یا تأیید کامل جیره از نظر انرژی و پروتئین. باقی‌مانده خوراک را جداگانه در نظر بگیرید.</p>
+ </section>
+ <noscript><p>برای استفاده از ماشین‌حساب، جاوااسکریپت مرورگر را فعال کنید. فرمول محاسبه پایین صفحه موجود است.</p></noscript>
+</form>
+<template id="tmr-template">
+ <div class="tmr-feed">
+  <div class="tmr-feed-top"><strong class="tmr-row-title"></strong><button type="button" class="tmr-remove" aria-label="حذف خوراک">حذف</button></div>
+  <label class="tmr-name-label">نام خوراک (اختیاری)</label><input type="text" class="tmr-name" placeholder="مثلاً سیلاژ، یونجه یا کنسانتره" maxlength="60" autocomplete="off">
+  <label class="tmr-weight-label">وزن خوراک (کیلوگرم)</label><input class="tmr-weight" inputmode="decimal" dir="ltr" placeholder="مثلاً ۵۰۰" maxlength="24" autocomplete="off">
+  <details class="tmr-dm-entry"><summary>درصد ماده خشک یا رطوبت را می‌دانید؟ (اختیاری)</summary>
+    <p class="tmr-help">ماده خشک یعنی قسمت خوراک بدون آب. اگر آزمایش گفته ۶۵٪ رطوبت، نوع «رطوبت» را انتخاب کنید و ۶۵ بنویسید.</p>
+    <div class="tmr-dm-grid"><div><label class="tmr-type-label">نوع درصد</label><select class="tmr-type"><option value="dm">ماده خشک</option><option value="moisture">رطوبت (آب)</option></select></div><div><label class="tmr-percent-label">درصد از ۰ تا ۱۰۰</label><input class="tmr-percent" inputmode="decimal" dir="ltr" placeholder="مثلاً ۳۵" maxlength="16" autocomplete="off"></div></div>
+  </details>
+ </div>
+</template>
+<style>
+.tmr-simple{max-width:none!important;background:#fff;border:1px solid #d9e1f4;border-radius:18px;padding:clamp(12px,3vw,26px)!important;margin-block:20px!important}
+.tmr-lead{font-size:1.05rem;line-height:1.95}
+.tmr-simple [hidden]{display:none!important}
+.tmr-simple *{box-sizing:border-box}
+.tmr-step{margin:0 0 20px!important;min-width:0;padding:16px!important;border:1px solid #dce4f4!important;border-radius:15px;background:#f8faff}
+.tmr-step legend{padding:0 8px;font-size:1.12rem;font-weight:800;color:#183a92;line-height:1.6}
+.tmr-n{display:inline-grid;place-items:center;background:#1f4cb4;color:#fff;border-radius:50%;width:30px;height:30px;margin-left:5px}
+.tmr-simple label{display:block;font-weight:700;color:#17243b;margin:10px 0 6px!important;line-height:1.7}
+.tmr-simple input,.tmr-simple select{display:block;width:100%;border:1px solid #a8b9dc!important;border-radius:10px!important;height:52px;min-height:52px;padding:10px 12px!important;background:white!important;color:#18243a!important;font-family:inherit;font-size:17px!important;margin:0!important;appearance:auto}
+.tmr-simple input:focus,.tmr-simple select:focus{outline:3px solid #a6c1ff;outline-offset:1px}
+.tmr-simple input[aria-invalid=true]{border:2px solid #b42318!important}
+.tmr-help{font-size:.91rem!important;color:#3d4b62!important;line-height:1.85!important;margin:8px 0!important}
+.tmr-feed{border:1px solid #d4dff4;background:white;border-radius:14px;padding:14px;margin:12px 0;min-width:0}
+.tmr-feed-top{display:flex;align-items:center;justify-content:space-between;color:#193e99}
+.tmr-remove,.tmr-secondary{border:1px solid #8ea7e4;background:white;color:#173c9a;font:inherit;font-weight:700;min-height:46px;padding:10px 15px;border-radius:10px;cursor:pointer}
+.tmr-remove{color:#9d2923;border-color:#ecc6c0;font-size:.9rem}
+.tmr-dm-entry{margin-top:13px;border-top:1px solid #e1e7f4;padding-top:9px}
+.tmr-dm-entry summary{cursor:pointer;font-weight:700;color:#2351b8;min-height:44px;line-height:1.7;padding:6px 0}
+.tmr-dm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tmr-actions{display:flex;flex-wrap:wrap;gap:10px}
+.tmr-actions #tmr-calc{width:100%;min-height:56px;font-size:1.15rem;text-align:center;justify-content:center}
+.tmr-actions .tmr-secondary{flex:1}
+.tmr-error{padding:12px;border:1px solid #f0c1be;border-radius:10px;color:#9b2019!important;background:#fff2f1!important;font-weight:700;line-height:1.8}
+.tmr-result{margin:22px 0 0;padding:16px;background:#f4f7ff;border:1px solid #a9bff5;border-radius:13px;outline:none}
+.tmr-result h2,.tmr-result h3{margin:0 0 12px!important;color:#183a92}
+.tmr-result h3{font-size:1rem;margin-top:18px!important}
+.tmr-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tmr-result-grid > div{padding:13px;background:white;border-radius:12px;border:1px solid #dbe5ff;min-width:0;text-align:center}
+.tmr-result-grid span,.tmr-result-grid small{display:block;font-size:.9rem}
+.tmr-result-grid strong{display:block;color:#1b49ac;font-size:clamp(1.5rem,5vw,2.4rem);overflow-wrap:anywhere}
+.tmr-meter{height:16px;border-radius:10px;background:#a9c8ef;overflow:hidden}
+#tmr-meter-fill{height:100%;background:#d48a22;width:0}
+.tmr-details{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+.tmr-details dd{font-weight:700;margin:0;color:#183a92}
+#tmr-ingredients{margin:0!important;padding-right:1.25rem!important;line-height:1.9;overflow-wrap:anywhere}
+@media(max-width:430px){.tmr-step{padding:11px!important}.tmr-feed{padding:11px}.tmr-result{padding:11px}.tmr-dm-grid{grid-template-columns:1fr}.tmr-result-grid{grid-template-columns:1fr}.tmr-details{grid-template-columns:1fr}.tmr-details dd{margin-bottom:7px}}
+</style>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var format=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2});
+var n=0,rows=$("tmr-rows"),form=$("tmr-simple"),error=$("tmr-error"),out=$("tmr-results");
+function read(input){
+ var s=String(input).trim().replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)}).replace(/٫/g,".").replace(/٬/g,",").replace(/[\u200e\u200f\u061c]/g,"");
+ if (/^\d+\/\d+$/.test(s)) s=s.replace("/",".");
+ if (/^\d+,\d{1,2}$/.test(s)) s=s.replace(",",".");
+ if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(s)) return NaN;
+ return Number(s.replace(/,/g,""));
+}
+function isBlank(s){return !String(s).trim()}
+function number(field,min,max,integer,msg){var v=read(field.value);if(!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))throw {field:field,message:msg};return v}
+function clear(){out.hidden=true;error.hidden=true;error.textContent="";form.querySelectorAll("[aria-invalid]").forEach(function(e){e.removeAttribute("aria-invalid")})}
+function rowTitle(){Array.from(rows.children).forEach(function(row,i){row.querySelector(".tmr-row-title").textContent="خوراک "+format.format(i+1);row.querySelector(".tmr-remove").setAttribute("aria-label","حذف خوراک "+format.format(i+1))});$("tmr-add").disabled=rows.children.length>=20}
+function add(name,weight,kind,pct){if(rows.children.length>=20)return;var row=$("tmr-template").content.firstElementChild.cloneNode(true);n++;["name","weight","type","percent"].forEach(function(k){var input=row.querySelector(".tmr-"+k);input.id="tmr-"+k+"-"+n;row.querySelector(".tmr-"+k+"-label").htmlFor=input.id});row.querySelector(".tmr-name").value=name||"";row.querySelector(".tmr-weight").value=weight||"";row.querySelector(".tmr-type").value=kind||"dm";row.querySelector(".tmr-percent").value=pct||"";
+ if(pct!==undefined&&pct!=="")row.querySelector("details").open=true;
+ row.querySelector(".tmr-remove").addEventListener("click",function(){row.remove();if(!rows.children.length)add();rowTitle();clear()});rows.appendChild(row);rowTitle();return row}
+function modeHelp(){var isGroup=$("tmr-mode").value==="group";$("tmr-mode-help").textContent=isGroup?"مثلاً اگر امروز ۵۰۰ کیلو سیلاژ در میکسر می‌ریزید، همان ۵۰۰ را وارد کنید.":"مثلاً اگر سهم روزانه هر گاو ۲۰ کیلو سیلاژ است، همان ۲۰ را وارد کنید."}
+function reset(example){rows.replaceChildren();$("tmr-animals").value=example?"۲۵":"";$("tmr-mode").value="group";if(example){add("سیلاژ","۵۰۰","dm","۳۵");add("علوفه","۱۰۰","dm","۸۵");add("کنسانتره","۱۵۰","dm","۸۸")}else{add();add()}$("tmr-example-note").hidden=!example;modeHelp();clear()}
+$("tmr-add").addEventListener("click",function(){var row=add();if(row){clear();row.querySelector(".tmr-name").focus()}});
+$("tmr-example").addEventListener("click",function(){reset(true);$("tmr-animals").focus()});
+$("tmr-reset").addEventListener("click",function(){reset(false);$("tmr-animals").focus()});
+$("tmr-mode").addEventListener("change",function(){modeHelp();clear()});form.addEventListener("input",clear);form.addEventListener("change",clear);
+form.addEventListener("submit",function(event){
+ event.preventDefault();clear();
+ try{
+  var count=number($("tmr-animals"),1,100000,true,"تعداد گاوها را با عدد صحیح بیشتر از صفر وارد کنید.");
+  var group=$("tmr-mode").value==="group",list=[],missing=[],total=0,dry=0;
+  Array.from(rows.children).forEach(function(row,i){
+   var name=row.querySelector(".tmr-name"),w=row.querySelector(".tmr-weight"),p=row.querySelector(".tmr-percent"),k=row.querySelector(".tmr-type"),title=name.value.trim()||("خوراک "+format.format(i+1));
+   if(isBlank(w.value)){if(isBlank(name.value)&&isBlank(p.value))return;throw {field:w,message:"وزن "+title+" را وارد کنید یا آن ردیف را حذف کنید."}}
+   var weight=number(w,0,10000000,false,"وزن "+title+" باید عدد صفر یا بیشتر باشد.");
+   if(weight===0)return;
+   var mass=group?weight:weight*count;total+=mass;list.push({name:title,mass:mass});
+   if(isBlank(p.value)){missing.push(title);return}
+   var percent=number(p,0,100,false,"درصد "+title+" باید بین صفر و صد باشد.");
+   dry+=mass*(k.value==="moisture"?100-percent:percent)/100;
+  });
+  if(!(total>0))throw {field:rows.querySelector(".tmr-weight"),message:"حداقل وزن یک خوراک را بیشتر از صفر وارد کنید."};
+  $("tmr-total").textContent=format.format(total);$("tmr-each").textContent=format.format(total/count);
+  $("tmr-ingredients").replaceChildren();
+  list.forEach(function(item){var li=document.createElement("li");li.textContent=item.name+": "+format.format(item.mass)+" کیلوگرم";$("tmr-ingredients").appendChild(li)});
+  $("tmr-dry").hidden=missing.length>0;$("tmr-dm-missing").hidden=missing.length===0;
+  if(missing.length){$("tmr-dm-missing").textContent="جمع وزن درست محاسبه شد. برای محاسبه ماده خشک، درصد ماده خشک یا رطوبت "+missing.join("، ")+" را هم وارد کنید."}
+  else {var pct=dry/total*100;$("tmr-pct").textContent=format.format(pct)+"٪";$("tmr-water-pct").textContent=format.format(100-pct)+"٪";$("tmr-meter-fill").style.width=pct+"%";$("tmr-dm-total").textContent=format.format(dry)+" کیلوگرم";$("tmr-dm-each").textContent=format.format(dry/count)+" کیلوگرم";$("tmr-water").textContent=format.format(Math.max(0,total-dry))+" کیلوگرم"}
+  out.hidden=false;out.focus({preventScroll:true});out.scrollIntoView({block:"start",behavior:"smooth"});
+ }catch(e){error.textContent=e.message||"محاسبه انجام نشد. عددها را دوباره بررسی کنید.";error.hidden=false;if(e.field){var details=e.field.closest("details");if(details)details.open=true;e.field.setAttribute("aria-invalid","true");e.field.focus()}}
+});
+reset(false);
+})();
+</script>
+
 <h2>فرمول محاسبه ماده خشک جیره گاو شیری</h2><p>برای هر خوراک، وزن در حالت مصرف را در درصد ماده خشک آن ضرب و بر ۱۰۰ تقسیم کنید. ماده خشک کل، مجموع ماده خشک همه خوراک‌هاست. درصد ماده خشک مخلوط از تقسیم ماده خشک کل بر وزن کل خوراک و ضرب در ۱۰۰ به‌دست می‌آید؛ میانگین سادهٔ درصدها درست نیست.</p>
 <div class="table-scroll" role="region" aria-label="نمونه محاسبه ماده خشک مخلوط" tabindex="0"><table><caption>نمونه فرضی روزانه برای یک رأس، نه جیرهٔ توصیه‌شده</caption><thead><tr><th scope="col">خوراک</th><th scope="col">وزن مصرفی (کیلوگرم)</th><th scope="col">ماده خشک</th><th scope="col">وزن ماده خشک</th></tr></thead><tbody><tr><th scope="row">الف</th><td>۲۰</td><td>۳۵٪</td><td>۷</td></tr><tr><th scope="row">ب</th><td>۴</td><td>۸۵٪</td><td>۳٫۴</td></tr><tr><th scope="row">ج</th><td>۶</td><td>۸۸٪</td><td>۵٫۲۸</td></tr><tr><th scope="row">جمع</th><td>۳۰</td><td>۵۲٫۲۷٪</td><td>۱۵٫۶۸</td></tr></tbody></table></div>
 <p>برای ۲۵ رأس، وزن مخلوط ۷۵۰ کیلوگرم و ماده خشک آن ۳۹۲ کیلوگرم است؛ مقدار خوراک ارائه‌شده با مصرف واقعی برابر نیست اگر پس‌مانده وجود داشته باشد.</p>
 <h2>اگر رطوبت سیلاژ تغییر کند چه کنیم؟</h2><p>اگر در یک مثال هدف تأمین ۷ کیلوگرم ماده خشک از سیلاژ باشد، با ۳۵٪ ماده خشک به ۲۰ کیلوگرم سیلاژ نیاز است؛ با ۳۰٪ ماده خشک، تقریباً ۲۳٫۳۳ کیلوگرم. تغییر وزن مصرفی برای حفظ ماده خشک آن قلم به معنای تأیید کل جیره نیست. آنالیز همان محموله، نیاز گروه، انرژی، پروتئین و فیبر را نیز بررسی کنید.</p>
 <p>منابع روش: <a href="https://extension.umn.edu/agriculture/animals-and-livestock/dairy/feeding-total-mixed-rations">University of Minnesota Extension، تغذیه با TMR</a> و <a href="https://doi.org/10.17226/25806">NASEM، نیازهای غذایی گاو شیری (۲۰۲۱)</a>.</p>
 <p>برای یک قلم خوراک از <a href="dry-matter-calculator.html">ماشین‌حساب ماده خشک</a>، و برای بررسی ترکیب غذایی از <a href="dairy-cow.html">راهنمای نرم‌افزار جیره‌نویسی گاو شیری اندروید</a> استفاده کنید. برای هزینه‌ها: <a href="feed-cost-guide.html">مقایسه قیمت خوراک بر پایه ماده خشک</a>.</p><a class="btn" href="https://cafebazaar.ir/app/ir.jireyar.app">دریافت اپ جیره‌یار</a></article></section>
-      <script src="nutrition-tools.js" defer></script>
+      
     </main>
     <footer class="footer">
       <div class="wrap"><a class="brand" href="./">جیره‌یار</a>
@@ -51,3 +187,4 @@
     </footer>
   </body>
 </html>
+
