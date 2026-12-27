@@ -65,12 +65,14 @@
  <p id="tmr-error" class="tmr-error" role="alert" hidden></p>
  <section id="tmr-results" class="tmr-result" aria-live="polite" tabindex="-1" hidden>
   <h2>نتیجه خوراک یک روز</h2>
+  <p id="tmr-result-example" class="tmr-result-warning" hidden>نمونهٔ تمرینی؛ جیرهٔ پیشنهادی نیست.</p>
   <p id="tmr-result-basis" class="tmr-help"></p>
   <div class="tmr-result-grid">
     <div><span>خوراک کل گله</span><strong id="tmr-total"></strong><small>کیلوگرم</small></div>
     <div><span>سهم هر گاو</span><strong id="tmr-each"></strong><small>کیلوگرم</small></div>
   </div>
-  <h3>برای میکسر چقدر از هر خوراک بریزید؟</h3>
+  <h3>مقدار هر خوراک برای کل گله</h3>
+  <p class="tmr-help">این مقدار برای همه گاوها در یک روز است؛ دوباره در تعداد گاوها ضرب نکنید.</p>
   <ul id="tmr-ingredients"></ul>
   <div id="tmr-dry" hidden>
    <h3>از این خوراک چقدر ماده خشک است؟</h3>
@@ -133,6 +135,7 @@
 .tmr-result{margin:22px 0 0;padding:16px;background:#f4f7ff;border:1px solid #a9bff5;border-radius:13px;outline:none}
 .tmr-result h2,.tmr-result h3{margin:0 0 12px!important;color:#183a92}
 .tmr-result h3{font-size:1rem;margin-top:18px!important}
+.tmr-result-warning{padding:10px;background:#fff3d6;border:1px solid #ddb25d;border-radius:9px;color:#704b00;font-weight:bold}
 .tmr-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tmr-result-grid > div{padding:13px;background:white;border-radius:12px;border:1px solid #dbe5ff;min-width:0;text-align:center}
 .tmr-result-grid span,.tmr-result-grid small{display:block;font-size:.9rem}
@@ -230,10 +233,11 @@ form.addEventListener("submit",function(event){
    dry+=mass*(k.value==="moisture"?100-percent:percent)/100;
   });
   if(!(total>0))throw {field:rows.querySelector(".tmr-weight"),message:"حداقل وزن یک خوراک را بیشتر از صفر وارد کنید."};
+  $("tmr-result-example").hidden=$("tmr-example-note").hidden;
   $("tmr-result-basis").textContent="مبنای وزن‌های واردشده: "+(group?"کیلو برای کل گله":"کیلو برای هر گاو")+" در یک روز";
   $("tmr-total").textContent=format.format(total);$("tmr-each").textContent=format.format(total/count);
   $("tmr-ingredients").replaceChildren();
-  list.forEach(function(item){var li=document.createElement("li");li.textContent=item.name+": "+format.format(item.mass)+" کیلوگرم";$("tmr-ingredients").appendChild(li)});
+  list.forEach(function(item){var li=document.createElement("li");li.textContent=item.name+": "+format.format(item.mass)+" کیلو برای کل گله";$("tmr-ingredients").appendChild(li)});
   $("tmr-dry").hidden=missing.length>0;$("tmr-dm-missing").hidden=missing.length===0;
   if(missing.length){$("tmr-dm-missing").textContent="جمع وزن درست محاسبه شد. برای محاسبه ماده خشک، درصد ماده خشک یا رطوبت "+missing.join("، ")+" را هم وارد کنید."}
   else {var pct=dry/total*100;$("tmr-pct").textContent=format.format(pct)+"٪";$("tmr-water-pct").textContent=format.format(100-pct)+"٪";$("tmr-meter-fill").style.width=pct+"%";$("tmr-dm-total").textContent=format.format(dry)+" کیلوگرم";$("tmr-dm-each").textContent=format.format(dry/count)+" کیلوگرم";$("tmr-water").textContent=format.format(Math.max(0,total-dry))+" کیلوگرم"}
